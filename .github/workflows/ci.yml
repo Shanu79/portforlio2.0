@@ -1,0 +1,48 @@
+# Hosting is on Vercel (vercel.json): it builds and deploys every push to master by itself.
+# This workflow only checks that the site lints and builds, and pings IndexNow
+# (Bing, Yandex, Seznam, Naver) once Vercel reports a successful production deploy.
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  deployment_status:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    if: github.event_name != 'deployment_status'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
+
+  # Failure here never matters for the site itself.
+  indexnow:
+    if: github.event_name == 'deployment_status' && github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'Production'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping IndexNow
+        continue-on-error: true
+        run: |
+          curl -sS -X POST "https://api.indexnow.org/indexnow" \
+            -H "Content-Type: application/json; charset=utf-8" \
+            -d '{
+              "host": "swagat-raj.vercel.app",
+              "key": "8043820b587d85de67ccb66f497b1832",
+              "keyLocation": "https://swagat-raj.vercel.app/8043820b587d85de67ccb66f497b1832.txt",
+              "urlList": [
+                "https://swagat-raj.vercel.app/",
+                "https://swagat-raj.vercel.app/work/depthflow-ai/",
+                "https://swagat-raj.vercel.app/work/song-ai/"
+              ]
+            }' -w "\nHTTP %{http_code}\n"

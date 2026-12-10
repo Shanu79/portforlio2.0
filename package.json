@@ -3,7 +3,7 @@
   "private": true,
   "version": "3.0.0",
   "type": "module",
-  "homepage": "https://swagatraj.me",
+  "homepage": "https://swagat-raj.vercel.app",
   "scripts": {
     "dev": "vite --port 3000",
     "start": "vite --port 3000",

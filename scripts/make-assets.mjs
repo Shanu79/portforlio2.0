@@ -82,8 +82,8 @@ const hudBase = (accent) => `
   <rect x="0" y="0" width="${W}" height="6" fill="#fcee0a"/>
   <path d="M24 40V24H40M${W - 40} 24H${W - 24}V40M24 ${H - 40}V${H - 24}H40M${W - 40} ${H - 24}H${W - 24}V${H - 40}" fill="none" stroke="#00f0ff" stroke-width="2"/>`;
 const bg = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">${hudBase('#00f0ff')}
-  <polygon points="${chamfer(72, 84, 300, 44, 12)}" fill="#fcee0a"/>
-  <text x="90" y="114" font-family="${MONO}" font-weight="700" font-size="22" letter-spacing="3" fill="#000">ID // SWAGATRAJ.ME</text>
+  <polygon points="${chamfer(72, 84, 440, 44, 12)}" fill="#fcee0a"/>
+  <text x="90" y="114" font-family="${MONO}" font-weight="700" font-size="22" letter-spacing="3" fill="#000">ID // SWAGAT-RAJ.VERCEL.APP</text>
   <text x="68" y="290" font-family="${DISPLAY}" font-weight="700" font-size="112" fill="#e8e6e3">SWAGAT RAJ</text>
   <text x="72" y="356" font-family="${DISPLAY}" font-weight="700" font-size="40" fill="#fcee0a">I BUILD AI PRODUCTS, END TO END.</text>
   <text x="72" y="520" font-family="${MONO}" font-size="24" letter-spacing="2" fill="#00f0ff">CONTRACTS: DEPTHFLOW AI · SONG AI</text>
@@ -106,8 +106,8 @@ console.log('public/og.png');
 const xml = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 async function projectCard({ file, name, line1, line2, colors, shot }) {
   const svg = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">${hudBase(colors[0])}
-  <polygon points="${chamfer(72, 84, 380, 44, 12)}" fill="#fcee0a"/>
-  <text x="90" y="114" font-family="${MONO}" font-weight="700" font-size="22" letter-spacing="3" fill="#000">DOSSIER // SWAGATRAJ.ME</text>
+  <polygon points="${chamfer(72, 84, 520, 44, 12)}" fill="#fcee0a"/>
+  <text x="90" y="114" font-family="${MONO}" font-weight="700" font-size="22" letter-spacing="3" fill="#000">DOSSIER // SWAGAT-RAJ.VERCEL.APP</text>
   <text x="68" y="250" font-family="${DISPLAY}" font-weight="700" font-size="92" fill="#e8e6e3">${xml(name.toUpperCase())}</text>
   <text x="72" y="320" font-family="${DISPLAY}" font-weight="600" font-size="36" fill="${colors[1]}">${xml(line1)}</text>
   <text x="72" y="366" font-family="${DISPLAY}" font-weight="600" font-size="36" fill="${colors[1]}">${xml(line2)}</text>

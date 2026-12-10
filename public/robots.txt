@@ -1,4 +1,4 @@
-# swagatraj.me: everyone is welcome to read and index this site,
+# swagat-raj.vercel.app: everyone is welcome to read and index this site,
 # including search engines, link previews and AI assistants.
 
 User-agent: *
@@ -22,4 +22,4 @@ User-agent: Amazonbot
 User-agent: DuckAssistBot
 Allow: /
 
-Sitemap: https://swagatraj.me/sitemap.xml
+Sitemap: https://swagat-raj.vercel.app/sitemap.xml

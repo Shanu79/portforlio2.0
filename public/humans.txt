@@ -1,6 +1,6 @@
 /* TEAM */
 Designer & developer: Swagat Raj
-Site: https://swagatraj.me
+Site: https://swagat-raj.vercel.app
 LinkedIn: https://www.linkedin.com/in/swagat-raj1197/
 GitHub: https://github.com/Shanu79
 

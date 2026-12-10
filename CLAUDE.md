@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Personal portfolio for Swagat Raj, served at `swagatraj.me`. It showcases two products he built solo: DepthFlow AI (depthflow.io, Android app `com.shin.depthflow`) and Song AI (song-ai.org). Vite + React 19, plain CSS, JavaScript (no TypeScript). Fonts: Chakra Petch (display), Inter (body), JetBrains Mono (data), all self-hosted via @fontsource.
+Personal portfolio for Swagat Raj, served at `swagat-raj.vercel.app` (Vercel). It showcases two products he built solo: DepthFlow AI (depthflow.io, Android app `com.shin.depthflow`) and Song AI (song-ai.org). Vite + React 19, plain CSS, JavaScript (no TypeScript). Fonts: Chakra Petch (display), Inter (body), JetBrains Mono (data), all self-hosted via @fontsource.
 
 ## Commands
 
@@ -22,7 +22,7 @@ Node 20.19+ or 22 (Vite 8 requirement). There are no tests: verify with `npm run
 - `src/sections/` holds the home page sections in order: Hero, Work (products framed as "contracts" + earlier work; exports `Chapter`, reused as the case-study header), AccessMatrix (hex-code puzzle that unlocks direct contact details), About (cyberware skill slots, attribute nodes, service record), Contact, Footer.
 - `src/seo/site.js` is the single source for SEO: route list, `<head>` tags, JSON-LD, `sitemap.xml`, `llms.txt`/`llms-full.txt`. Adding a project to `projects.js` (with `slug`, `seoTitle`, `seoDescription`, `ogImage`, `schema`, `caseStudy`) creates its page, sitemap entry and structured data. Its OG image comes from `scripts/make-assets.mjs`.
 - Build: `vite build` → `vite build --ssr src/entry-server.jsx` → `scripts/prerender.mjs` writes `dist/<route>/index.html` (head between the `<!--seo:start/end-->` markers in `index.html`, rendered page inside `#root`), `404.html`, sitemap and llms files.
-- `public/` holds `robots.txt` (allows all crawlers, AI ones included), the IndexNow key file, icons, `site.webmanifest`, OG images and `CNAME`.
+- `public/` holds `robots.txt` (allows all crawlers, AI ones included), the IndexNow key file, icons, `site.webmanifest`, OG images and `humans.txt`.
 - `docs/SEO-CHECKLIST.md` lists the off-site steps (Search Console, Bing, backlinks, profiles).
 - `src/components/` holds shared pieces: `DepthPortrait` (WebGL depth-parallax hero), `Nav` (daemon-style top bar + mobile dock), `CommandPalette` (Ctrl/⌘+K "daemon console"), `Cursor` (targeting reticle), `HudOverlay` (background grid, scanlines, viewport brackets, clock/scroll readouts), `FxToggle`, `ScanTarget` (hover/focus target lock + spec readout), `Daemon` (themed label + screen-reader text), `DeviceMockup`, `Reveal`, `icons`.
 - `src/lib/fx.js` is the Low-FX/sound preference store (`useFx`, `getFx`, saved in localStorage under `sr-fx`); an inline script in `index.html` sets `html[data-fx]` before paint. `src/lib/sfx.js` plays synthesized WebAudio blips only when sound is on.
@@ -58,6 +58,6 @@ Node 20.19+ or 22 (Vite 8 requirement). There are no tests: verify with `npm run
 
 ## Deployment
 
-- `.github/workflows/deploy.yml` builds and deploys to GitHub Pages on push to `master`, then pings IndexNow with the page URLs (update that URL list when adding pages). It only takes effect after the repo's Pages source is set to "GitHub Actions" (a manual step for the owner).
-- `public/CNAME` carries the custom domain into the build.
-- Before the redesign, the live site was served from committed CRA build files at the repo root. Those were removed on the `redesign` branch, so merging to `master` without switching the Pages source would break the live site.
+- Hosted on **Vercel** at `https://swagat-raj.vercel.app`. Vercel builds every push to `master` itself; `vercel.json` pins the settings (Vite, `npm run build`, output `dist/`, `trailingSlash: true` to match the canonical URLs). GitHub Pages is not used.
+- `.github/workflows/ci.yml` lints and builds on pushes and PRs, and pings IndexNow when Vercel reports a successful Production deployment (update its URL list when adding pages).
+- The site URL lives in `SITE.url` (`src/seo/site.js`) and is repeated in `ci.yml`, `public/robots.txt`, `public/humans.txt`, the boot screen in `index.html` and the OG images (`scripts/make-assets.mjs`). Change all of them together if a custom domain is added.

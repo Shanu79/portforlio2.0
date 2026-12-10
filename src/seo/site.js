@@ -6,10 +6,10 @@ import { projects } from '../data/projects';
 import portrait from '../assets/img/portrait.webp';
 
 export const SITE = {
-  url: 'https://swagatraj.me',
+  url: 'https://swagat-raj.vercel.app',
   name: 'Swagat Raj',
   locale: 'en_IN',
-  themeColor: '#07060d',
+  themeColor: '#050505',
 };
 
 const abs = (path) => new URL(path, SITE.url).href;
