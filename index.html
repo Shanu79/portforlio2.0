@@ -81,28 +81,40 @@
       #boot.is-glitch .boot__core { animation: boot-burst .32s steps(1) both; }
       #boot.is-glitch .boot__flash { animation: boot-flash .32s steps(1) both; }
       #boot.is-off { animation: boot-off .42s cubic-bezier(.7,0,.84,0) forwards; }
-      /* Centered "Press [space] to continue" button; reads "Breaching..." once pressed */
+      /* Centered "Press [space] to continue" button in a red frame with a model-line label
+         above and an info plate below; reads "Breaching..." once pressed */
       .boot__core { text-align: center; }
+      .boot__prompt { width: max-content; max-width: 100%; margin: 24px auto 0; }
+      .boot__model { display: flex; gap: 3.5em; margin-bottom: 5px; font: 500 13px/1 'Chakra Petch', Bahnschrift, 'Segoe UI', sans-serif; letter-spacing: .08em; color: rgba(255,95,87,.75); text-align: left; }
       .boot__jack {
-        display: flex; align-items: center; justify-content: center; width: max-content; min-height: 62px; margin: 30px auto 6px; padding: 12px 26px;
-        cursor: pointer; background: rgba(0,240,255,.05); border: 2px solid #00f0ff; color: #ff5f57;
-        font: 600 clamp(18px, 5.4vw, 28px)/1 'Chakra Petch', Bahnschrift, 'Segoe UI', sans-serif; letter-spacing: .04em; text-transform: uppercase;
-        box-shadow: 0 0 14px rgba(0,240,255,.25); animation: boot-pulse 1.4s ease-in-out infinite;
+        display: flex; align-items: center; justify-content: center; width: 100%; min-height: 64px; padding: 10px 20px;
+        cursor: pointer; background: rgba(255,60,50,.09); border: 1.5px solid #ff4a42; border-radius: 0; color: #ff5f57;
+        font: 600 clamp(22px, 6.4vw, 36px)/1 'Chakra Petch', Bahnschrift, 'Segoe UI', sans-serif; letter-spacing: .02em; text-transform: uppercase; white-space: nowrap;
+        text-shadow: 0 0 8px rgba(255,74,66,.45); box-shadow: 0 0 12px rgba(255,74,66,.2), inset 0 0 18px rgba(255,74,66,.08);
       }
-      .boot__jack:hover { background: rgba(0,240,255,.12); }
-      .boot__jack:focus-visible { outline: 1px solid #00f0ff; outline-offset: 4px; }
-      .boot__jack-idle, .boot__jack-busy { display: inline-flex; align-items: center; gap: .35em; }
-      #boot .boot__jack kbd { display: grid; place-items: center; width: 1.35em; height: 1.35em; margin: 0; padding: 0; background: none; border: 2px solid currentColor; border-radius: 6px; color: inherit; font: inherit; }
-      #boot .boot__jack kbd svg { width: .85em; height: .35em; fill: none; stroke: currentColor; stroke-width: 2.5; }
+      .boot__jack:hover, .boot__jack:focus-visible { outline: none; background: rgba(255,60,50,.15); box-shadow: 0 0 22px rgba(255,74,66,.4), inset 0 0 18px rgba(255,74,66,.12); }
+      .boot__note { display: flex; align-items: center; gap: 10px; width: min(306px, 100%); margin: 22px auto 0; padding: 5px 10px; border: 1px solid rgba(255,74,66,.7); background: rgba(255,60,50,.06); color: rgba(255,95,87,.85); text-align: left; }
+      .boot__note svg { flex: none; width: 26px; height: 18px; fill: currentColor; }
+      .boot__note p { margin: 0; font: 500 8px/1.35 'Chakra Petch', Bahnschrift, 'Segoe UI', sans-serif; letter-spacing: .02em; }
+      .boot__code { width: min(306px, 100%); margin: 7px auto 0; padding-left: 10px; font: 700 8px/1 'JetBrains Mono', Consolas, monospace; letter-spacing: .04em; color: #ff5f57; text-align: left; }
+      .boot__code::before { content: ''; display: inline-block; width: 3px; height: 8px; margin-right: 3px; background: currentColor; vertical-align: top; }
+      .boot__jack-idle, .boot__jack-busy { display: inline-flex; align-items: center; gap: .32em; }
+      #boot .boot__jack kbd { display: grid; place-items: center; width: 1.1em; height: 1.12em; margin: 0; padding: 0; background: rgba(0,240,255,.08); border: 2px solid #5ef2f5; border-radius: 6px; color: #5ef2f5; font: inherit; box-shadow: 0 0 8px rgba(94,242,245,.5); }
+      #boot .boot__jack kbd svg { width: .68em; height: .3em; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
       .boot__jack-busy { display: none; }
       .boot__jack-busy::after { content: '...'; width: 1.2em; margin-left: -.35em; text-align: left; animation: boot-dots 1s steps(1) infinite; }
-      #boot.is-running .boot__jack { color: #00f0ff; cursor: progress; }
+      #boot.is-running .boot__jack { color: #5ef2f5; text-shadow: 0 0 10px rgba(94,242,245,.55); cursor: progress; }
       #boot.is-running .boot__jack-idle { display: none; }
       #boot.is-running .boot__jack-busy { display: inline-flex; }
       /* The loading animation stays hidden (but keeps its space) until the button is pressed */
       .boot__bar, .boot__meta, .boot__log { visibility: hidden; }
       #boot.is-running :is(.boot__bar, .boot__meta, .boot__log) { visibility: visible; }
       .boot__skip-touch { display: none; }
+      @media (max-height: 760px) and (min-width: 701px) {
+        .boot__name { font-size: 76px; }
+        .boot__note { margin-top: 12px; }
+        .boot__log { margin-top: 10px; }
+      }
       @media (max-width: 700px) {
         .boot__hex { display: none; }
         .boot__log { font-size: 10px; }
@@ -114,7 +126,6 @@
         .boot__skip-touch { display: inline; }
       }
       @keyframes boot-blink { 50% { opacity: .15; } }
-      @keyframes boot-pulse { 50% { box-shadow: 0 0 30px rgba(0,240,255,.6); } }
       @keyframes boot-dots { 0% { content: '.'; } 33% { content: '..'; } 66% { content: '...'; } }
       @keyframes boot-jitter { 0%, 100% { transform: none; } 31% { transform: translate(3px, -1px) skewX(-6deg); } 33% { transform: none; } 71% { transform: translate(-4px, 1px); } 72% { transform: none; } }
       @keyframes boot-slice-a { 0% { clip-path: inset(12% 0 70% 0); } 20% { clip-path: inset(60% 0 20% 0); transform: translate(-8px, 0); } 40% { clip-path: inset(0 0 100% 0); } 60% { clip-path: inset(40% 0 42% 0); transform: translate(6px, 0); } 80% { clip-path: inset(0 0 100% 0); } }
@@ -153,14 +164,22 @@
         <p class="boot__eyebrow" aria-hidden="true">// Establishing neural link</p>
         <p class="boot__name" data-text="SWAGAT RAJ" aria-hidden="true">SWAGAT RAJ</p>
         <p class="boot__sub" aria-hidden="true">Product engineer <span>//</span> DepthFlow AI <span>·</span> Song AI</p>
+        <div class="boot__prompt">
+        <p class="boot__model" aria-hidden="true"><span>MODEL LINE</span><span>1.2001A</span></p>
         <button type="button" class="boot__jack" id="boot-jack" aria-label="Enter site">
           <span class="boot__jack-idle">
             <span class="boot__skip-key">Press</span><span class="boot__skip-touch">Tap</span>
             <kbd class="boot__skip-key"><svg viewBox="0 0 20 8"><path d="M2 1v5h16V1" /></svg></kbd>
-            to continue.
+            to continue
           </span>
           <span class="boot__jack-busy">Breaching</span>
         </button>
+        </div>
+        <div class="boot__note" aria-hidden="true">
+          <svg viewBox="0 0 26 18"><path d="M0 18V5l5-5h8v4H6L4 6v12zM8 7h14l4 4-4 4 4 3h-6l-5-4h6l1-2-1-1h-9v7H8z" /></svg>
+          <p>SR//OS welcomes every visitor, so you feel safe and well hosted at all times.<br />No breach is complete until you have seen the work.</p>
+        </div>
+        <p class="boot__code" aria-hidden="true">SR_OB_943503.4308539456</p>
         <div class="boot__bar" aria-hidden="true"><div class="boot__fill" id="boot-fill"></div></div>
         <div class="boot__meta" aria-hidden="true"><span id="boot-stage">Loading kernel</span><span class="boot__pct" id="boot-pct">000%</span></div>
         <div class="boot__log" id="boot-log" aria-hidden="true"></div>
