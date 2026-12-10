@@ -1,6 +1,6 @@
 import { getFx } from './fx';
 
-// Tiny synthesized UI sounds (no audio files). Silent unless the visitor turns sound on.
+// Tiny synthesized UI sounds (no audio files). Silent if the visitor turns sound off.
 let ctx = null;
 
 function tone({ freq = 880, to = freq, dur = 0.06, type = 'square', gain = 0.035, delay = 0 }) {

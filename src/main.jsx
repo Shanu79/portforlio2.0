@@ -11,6 +11,9 @@ import './styles/chrome.css';
 import App from './App';
 
 import { findRoute, notFoundRoute } from './seo/site';
+import { initMusic } from './lib/music';
+
+initMusic();
 
 const root = document.getElementById('root');
 const path = window.location.pathname;

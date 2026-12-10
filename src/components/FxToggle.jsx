@@ -29,10 +29,11 @@ export default function FxToggle({ className = '' }) {
           if (!sound) setTimeout(() => sfx('confirm'), 0);
         }}
         aria-pressed={sound}
-        title={sound ? 'Mute interface sounds' : 'Turn on interface sounds'}
+        data-sound-toggle
+        title={sound ? 'Mute music and sounds' : 'Play music and sounds'}
       >
         {sound ? <Volume width={14} height={14} /> : <VolumeOff width={14} height={14} />}
-        <span className="sr-only">Interface sounds</span>
+        <span className="sr-only">Music and sounds</span>
       </button>
     </div>
   );
