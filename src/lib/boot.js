@@ -8,9 +8,12 @@ const subscribe = (cb) => {
   return () => window.removeEventListener('sr:booted', cb);
 };
 
-/** false while the boot screen is showing; true on the server and once it has gone. */
+/**
+ * true once no boot screen is in the way (right away if it never showed).
+ * false on the server and during hydration, so nothing animates before we know.
+ */
 export const useBooted = () =>
-  useSyncExternalStore(subscribe, () => !document.documentElement.classList.contains('boot'), () => true);
+  useSyncExternalStore(subscribe, () => !document.documentElement.classList.contains('boot'), () => false);
 
 /** Shows the boot screen again on the next load. */
 export function replayBoot() {

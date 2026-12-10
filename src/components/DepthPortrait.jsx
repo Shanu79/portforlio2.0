@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useFx } from '../lib/fx';
+import { useBooted } from '../lib/boot';
 
 const VERT = `
 attribute vec2 aPos;
@@ -89,9 +90,11 @@ export default function DepthPortrait({ src, depth, alt, width, height }) {
   const canvasRef = useRef(null);
   const [live, setLive] = useState(false);
   const { lowFx } = useFx();
+  const booted = useBooted();
 
   useEffect(() => {
-    if (lowFx || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    // Waits for the boot screen to go, so the depth-scan reveal is actually seen.
+    if (!booted || lowFx || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const canvas = canvasRef.current;
     const gl = canvas?.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'low-power' });
     if (!gl) return;
@@ -197,7 +200,7 @@ export default function DepthPortrait({ src, depth, alt, width, height }) {
       gl.deleteBuffer(buf);
       gl.deleteProgram(program);
     };
-  }, [src, depth, lowFx]);
+  }, [src, depth, lowFx, booted]);
 
   return (
     <div className={`depth ${live && !lowFx ? 'is-live' : ''}`}>

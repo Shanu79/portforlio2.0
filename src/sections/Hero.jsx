@@ -15,13 +15,14 @@ const TICKER = ['React', 'Node.js', 'Android', 'Generative AI', 'REST APIs', 'Im
 const LINE_TONE = ['', 'hl', 'hl-cyan'];
 
 export default function Hero() {
-  // Remounting on boot end replays the entrance animation once the boot screen lifts.
+  // Entrance animations stay in their hidden state until the boot screen (if any) has gone.
   const booted = useBooted();
+  const enter = (from, to) => ({ initial: from, animate: booted ? to : from });
   return (
     <section id="top" className="hero" aria-labelledby="hero-title">
-      <div className="wrap hero__grid" key={booted ? 'live' : 'boot'}>
+      <div className="wrap hero__grid">
         <div className="hero__copy">
-          <motion.div className="hero__id" initial={{ opacity: 0, x: -12 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.6, ease }}>
+          <motion.div className="hero__id" {...enter({ opacity: 0, x: -12 }, { opacity: 1, x: 0 })} transition={{ duration: 0.6, ease }}>
             <span className="hero__id-k" aria-hidden="true">
               ID
             </span>
@@ -40,8 +41,7 @@ export default function Hero() {
                 <motion.span
                   className={`glitch ${LINE_TONE[i]}`}
                   data-text={line}
-                  initial={{ y: '110%' }}
-                  animate={{ y: '0%' }}
+                  {...enter({ y: '110%' }, { y: '0%' })}
                   transition={{ duration: 0.9, delay: 0.1 + i * 0.1, ease }}
                 >
                   {line}
@@ -50,14 +50,14 @@ export default function Hero() {
             ))}
           </p>
 
-          <motion.div className="hero__intro panel" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.45, ease }}>
+          <motion.div className="hero__intro panel" {...enter({ opacity: 0, y: 14 }, { opacity: 1, y: 0 })} transition={{ duration: 0.8, delay: 0.45, ease }}>
             <p className="tag">
               <i /> Subject brief
             </p>
             <p>{profile.intro}</p>
           </motion.div>
 
-          <motion.div className="hero__ctas" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.6, ease }}>
+          <motion.div className="hero__ctas" {...enter({ opacity: 0, y: 14 }, { opacity: 1, y: 0 })} transition={{ duration: 0.8, delay: 0.6, ease }}>
             <a href="#work" onClick={handleAnchorClick} onMouseEnter={() => sfx('tick')} className="btn btn-primary">
               <Daemon code="BREACH_PROJECTS" plain="See the work" /> <ArrowDown />
             </a>
@@ -69,7 +69,7 @@ export default function Hero() {
             </a>
           </motion.div>
 
-          <motion.ul className="hero__facts" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8, delay: 0.8 }}>
+          <motion.ul className="hero__facts" {...enter({ opacity: 0 }, { opacity: 1 })} transition={{ duration: 0.8, delay: 0.8 }}>
             {profile.availability && (
               <li className="hero__available">
                 <span className="hero__fact-k">STATUS</span>
@@ -95,8 +95,7 @@ export default function Hero() {
 
         <motion.figure
           className="hero__visual"
-          initial={{ opacity: 0, clipPath: 'inset(0 0 100% 0)' }}
-          animate={{ opacity: 1, clipPath: 'inset(0 0 0% 0)' }}
+          {...enter({ opacity: 0, clipPath: 'inset(0 0 100% 0)' }, { opacity: 1, clipPath: 'inset(0 0 0% 0)' })}
           transition={{ duration: 1.1, delay: 0.2, ease }}
         >
           <div className="hero__frame">
