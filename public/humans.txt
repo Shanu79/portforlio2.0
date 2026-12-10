@@ -1,0 +1,14 @@
+/* TEAM */
+Designer & developer: Swagat Raj
+Site: https://swagatraj.me
+LinkedIn: https://www.linkedin.com/in/swagat-raj1197/
+GitHub: https://github.com/Shanu79
+
+/* PRODUCTS */
+DepthFlow AI: https://www.depthflow.io/
+Song AI: https://www.song-ai.org/
+
+/* SITE */
+Standards: HTML5, CSS3, WebGL
+Components: React, Vite, Motion, Lenis
+Fonts: Space Grotesk, Inter, JetBrains Mono

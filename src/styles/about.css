@@ -1,0 +1,437 @@
+.about {
+  border-top: 1px solid var(--line);
+}
+
+.about__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: start;
+  margin-top: clamp(2.5rem, 6vw, 4rem);
+}
+
+/* ---- Readable personnel file ---- */
+.about__story {
+  --cut: 22px;
+  display: grid;
+  gap: 1rem;
+  padding: clamp(1.4rem, 3vw, 2.2rem);
+  color: var(--text-2);
+  line-height: 1.7;
+}
+
+.about__story .tag {
+  color: var(--cyan);
+}
+
+.about__lead {
+  font-size: var(--step-1);
+  line-height: 1.5;
+  color: var(--text);
+}
+
+.about__ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 0.6rem;
+}
+
+.about__sub {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.6rem;
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.about__sub span {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: var(--red);
+}
+
+.about__sub small {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  color: var(--text-3);
+}
+
+/* ---- Cyberware rig ---- */
+.cyber__rig {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(140px, 0.8fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.2rem;
+}
+
+.cyber__body {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 0 12px rgba(0, 240, 255, 0.25));
+}
+
+.cyber__node circle:first-child {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ping 2.4s ease-out infinite;
+}
+
+@keyframes ping {
+  0% {
+    transform: scale(0.6);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+.cyber__col {
+  display: grid;
+  gap: 1rem;
+}
+
+.cyber__slot {
+  --cut: 14px;
+  padding: 0.95rem 1rem 1.1rem;
+  transition: --bc 0.3s;
+}
+
+.cyber__slot:hover {
+  --bc: var(--yellow);
+}
+
+.cyber__slot::after {
+  /* socket line toward the body */
+  content: '';
+  position: absolute;
+  top: 1.35rem;
+  width: 14px;
+  height: 1px;
+  background: var(--red);
+}
+
+.cyber__col--l .cyber__slot::after {
+  right: 1px;
+}
+
+.cyber__col--r .cyber__slot::after {
+  left: 1px;
+}
+
+.cyber__slot-k {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cyan);
+}
+
+.cyber__slot-k span {
+  color: var(--red);
+}
+
+.cyber__slot h4 {
+  margin: 0.25rem 0 0.6rem;
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+
+.cyber__slot ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.cyber__slot .chip {
+  font-size: 0.68rem;
+  padding: 0.2rem 0.45rem;
+}
+
+/* ---- Attribute nodes ---- */
+.attrs {
+  margin-top: clamp(4rem, 8vw, 6rem);
+}
+
+.attrs__list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 3vw, 2rem);
+  margin-top: 1.4rem;
+}
+
+.attr {
+  position: relative;
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  text-align: center;
+  padding: 1.6rem 1rem 1.2rem;
+  border: 1px solid var(--line);
+  background: linear-gradient(180deg, rgba(0, 240, 255, 0.04), transparent 60%);
+}
+
+.attr__node {
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 74px;
+  background: var(--yellow);
+  clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);
+}
+
+.attr__rank {
+  display: grid;
+  place-items: center;
+  width: 80px;
+  height: 70px;
+  background: var(--bg);
+  clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.8rem;
+  color: var(--yellow);
+}
+
+.attr__name {
+  margin-top: 0.9rem;
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.attr__plain {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cyan);
+}
+
+.attr__perks {
+  position: relative;
+  display: grid;
+  gap: 0.5rem;
+  width: 100%;
+  margin-top: 1.2rem;
+  padding-top: 1.2rem;
+}
+
+.attr__perks::before {
+  /* tree trunk */
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 1rem;
+  left: 50%;
+  width: 1px;
+  background: linear-gradient(var(--yellow), transparent);
+}
+
+.perk {
+  position: relative;
+}
+
+.perk__btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: 100%;
+  padding: 0.55rem 0.7rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  text-align: left;
+  color: var(--text-2);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  transition: color 0.2s, border-color 0.2s, background 0.2s;
+}
+
+.perk__hex {
+  flex: none;
+  width: 14px;
+  height: 12px;
+  background: var(--line-2);
+  clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);
+  transition: background 0.2s;
+}
+
+.perk__btn:hover,
+.perk__btn:focus-visible {
+  color: var(--text);
+  border-color: var(--yellow);
+  background: #12110a;
+}
+
+.perk__btn:hover .perk__hex,
+.perk__btn:focus-visible .perk__hex {
+  background: var(--yellow);
+}
+
+.perk__tip {
+  position: absolute;
+  z-index: 10;
+  left: 0;
+  right: 0;
+  bottom: calc(100% + 8px);
+  padding: 0.7rem 0.8rem;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  text-align: left;
+  color: var(--text);
+  background: #0b0d11;
+  border: 1px solid var(--yellow);
+  border-left-width: 3px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.7);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(4px);
+  transition: opacity 0.18s, transform 0.18s, visibility 0.18s;
+  pointer-events: none;
+}
+
+.perk:hover .perk__tip,
+.perk__btn:focus-visible + .perk__tip,
+.perk__btn:focus + .perk__tip {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+/* ---- Service record ---- */
+.about__records {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 4rem);
+  margin-top: clamp(4rem, 8vw, 6rem);
+}
+
+.record__title {
+  display: flex;
+  gap: 0.6rem;
+  align-items: baseline;
+  padding-bottom: 0.8rem;
+  border-bottom: 1px solid var(--line-2);
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.record__title span {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: var(--red);
+}
+
+.record__item {
+  display: grid;
+  grid-template-columns: 9.5rem minmax(0, 1fr);
+  gap: 1rem;
+  padding: 1.1rem 0;
+  border-bottom: 1px dashed var(--line);
+}
+
+.record__period {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--green);
+  padding-top: 0.2rem;
+}
+
+.record__body {
+  display: flex;
+  gap: 0.9rem;
+  align-items: flex-start;
+}
+
+.record__body img {
+  --cut: 6px;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  padding: 4px;
+  background: #fff;
+  clip-path: var(--chamfer);
+}
+
+.record__role {
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.record__org {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--cyan);
+}
+
+.record__org a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.record__org a:hover {
+  color: var(--yellow);
+}
+
+.record__text {
+  margin-top: 0.35rem;
+  font-size: 0.92rem;
+  color: var(--text-2);
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 1080px) {
+  .about__grid,
+  .about__records {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 760px) {
+  .cyber__rig {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cyber__body {
+    order: -1;
+    width: 150px;
+    justify-self: center;
+  }
+
+  .cyber__slot::after {
+    display: none;
+  }
+
+  .attrs__list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .record__item {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.4rem;
+  }
+}

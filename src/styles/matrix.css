@@ -1,0 +1,238 @@
+.matrix {
+  border-top: 1px solid var(--line);
+  background: linear-gradient(180deg, rgba(57, 255, 20, 0.025), transparent 60%);
+}
+
+.matrix__lede {
+  max-width: 40rem;
+  margin-top: 1.2rem;
+}
+
+.matrix__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: clamp(1.5rem, 4vw, 3rem);
+  align-items: start;
+  margin-top: clamp(2rem, 5vw, 3.5rem);
+}
+
+/* ---- Board ---- */
+.matrix__board {
+  --cut: 20px;
+  --fill: #070a08;
+  --bc: rgba(57, 255, 20, 0.35);
+}
+
+.matrix__board[data-status='lost'] {
+  --bc: rgba(255, 0, 60, 0.6);
+}
+
+.matrix__board[data-status='won'] {
+  --bc: var(--yellow);
+}
+
+.matrix__bar {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.55rem 2rem 0.55rem 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  color: #000;
+  background: var(--green);
+  margin: 1px 1px 0;
+}
+
+.matrix__board[data-status='lost'] .matrix__bar {
+  background: var(--red);
+  color: var(--text);
+}
+
+.matrix__board[data-status='won'] .matrix__bar {
+  background: var(--yellow);
+}
+
+.matrix__cells {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 4px;
+  padding: clamp(0.8rem, 2.5vw, 1.4rem);
+}
+
+.matrix__cell {
+  aspect-ratio: 1.35;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-mono);
+  font-size: clamp(0.95rem, 0.8rem + 0.8vw, 1.35rem);
+  font-weight: 700;
+  color: rgba(57, 255, 20, 0.45);
+  transition: color 0.15s, background 0.15s, box-shadow 0.15s;
+}
+
+.matrix__cell.is-line {
+  color: var(--green);
+  background: rgba(57, 255, 20, 0.07);
+}
+
+.matrix__cell.is-line:hover,
+.matrix__cell.is-line:focus-visible {
+  color: #000;
+  background: var(--green);
+  box-shadow: 0 0 18px rgba(57, 255, 20, 0.5);
+  outline: none;
+}
+
+.matrix__cell.is-used {
+  color: var(--text-3);
+  background: transparent;
+  font-weight: 400;
+}
+
+.matrix__cell:focus-visible {
+  outline: 2px solid var(--yellow);
+  outline-offset: -2px;
+}
+
+.matrix__cell[aria-disabled='true'] {
+  cursor: not-allowed;
+}
+
+/* ---- Side panel ---- */
+.matrix__side {
+  display: grid;
+  gap: 1rem;
+}
+
+.matrix__box {
+  --cut: 16px;
+  padding: 1.2rem 1.3rem 1.4rem;
+}
+
+.matrix__box .tag {
+  margin-top: 0.2rem;
+  color: var(--cyan);
+}
+
+.matrix__seq,
+.matrix__buffer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.6rem 0 1.2rem;
+}
+
+.matrix__seq li,
+.matrix__buffer li {
+  display: grid;
+  place-items: center;
+  width: 2.8rem;
+  height: 2.2rem;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.matrix__seq li {
+  color: var(--text);
+  border: 1px solid var(--line-2);
+}
+
+.matrix__seq li.is-hit {
+  color: #000;
+  background: var(--yellow);
+  border-color: var(--yellow);
+}
+
+.matrix__buffer li {
+  color: var(--green);
+  border: 1px dashed rgba(57, 255, 20, 0.35);
+}
+
+.matrix__hint {
+  min-height: 3em;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--text-2);
+}
+
+.matrix__hint.is-won {
+  color: var(--yellow);
+}
+
+.matrix__hint.is-lost {
+  color: var(--red);
+}
+
+.matrix__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 0.8rem;
+}
+
+.matrix__actions .btn {
+  --pad: 0.7rem 1rem;
+  font-size: 0.78rem;
+}
+
+/* ---- Unlocked channel ---- */
+.matrix__channel {
+  --cut: 16px;
+  --fill: #11100a;
+  padding: 1.2rem 1.3rem 1.4rem;
+}
+
+.matrix__channel .tag {
+  color: var(--yellow);
+}
+
+.matrix__channel-title {
+  margin: 0.4rem 0 0.8rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--step-1);
+  text-transform: uppercase;
+}
+
+.matrix__channel ul {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.matrix__channel li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.matrix__channel a,
+.matrix__channel button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0;
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  color: var(--text);
+  transition: color 0.2s;
+}
+
+.matrix__channel button {
+  padding: 0.25rem 0.5rem;
+  font-size: 0.72rem;
+  color: var(--text-3);
+  border: 1px solid var(--line);
+}
+
+.matrix__channel a:hover,
+.matrix__channel button:hover {
+  color: var(--yellow);
+}
+
+@media (max-width: 900px) {
+  .matrix__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
